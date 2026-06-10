@@ -39,13 +39,25 @@ python -m http.server 8000   # luego abrir http://localhost:8000
 
 ## Publicar en GitHub Pages
 
+1. Crear un repositorio vacío en <https://github.com/new> (p. ej. `sme-policy-evaluation`,
+   público, **sin** README ni .gitignore inicial).
+2. Desde esta carpeta:
+
 ```powershell
-git init
+git init                       # (si no está hecho ya)
 git add .
 git commit -m "Web del grupo: evaluación causal de ayudas a pymes"
-gh repo create sme-policy-evaluation --public --source . --push
-# En GitHub: Settings → Pages → Deploy from branch → main / (root)
+git branch -M main
+git remote add origin https://github.com/EugeniGil/sme-policy-evaluation.git
+git push -u origin main        # se abrirá el navegador para iniciar sesión en GitHub
 ```
+
+3. En GitHub: **Settings → Pages → Build and deployment → Deploy from a branch →
+   `main` / `(root)` → Save**. En 1–2 minutos la web queda en
+   `https://eugenigil.github.io/sme-policy-evaluation/`.
+
+(Alternativa si prefieres GitHub CLI: `winget install GitHub.cli`, reabrir la terminal,
+`gh auth login` y `gh repo create sme-policy-evaluation --public --source . --push`.)
 
 También puede colgarse como subcarpeta del sitio personal (`EugeniGil.github.io/papers/`):
 las rutas son relativas, funciona sin cambios.
