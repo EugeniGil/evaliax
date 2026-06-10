@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación causal de ayudas a pymes · eSMART UPV</title>
+<meta name="description" content="¿Funcionan las ayudas públicas a las pymes? Evidencia causal con datos administrativos españoles: subvenciones a la inversión y Kit Digital. eSMART Research Center, Universitat Politècnica de València.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">eSMART · UPV<small data-i18n="brand_sub">Evaluación causal de políticas públicas</small></div>
+    <div class="nav-links">
+      <a href="index.html" class="active" data-i18n="nav_home">Inicio</a>
+      <a href="subvenciones.html" data-i18n="nav_p1">Subvenciones a la inversión</a>
+      <a href="kit-digital.html" data-i18n="nav_p2">Kit Digital</a>
+      <a href="index.html#equipo" data-i18n="nav_team">Equipo</a>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Idioma">
+      <button data-lang="es" class="active">ES</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero hero-home">
+  <div class="wrap">
+    <span class="kicker">eSMART Research Center · Universitat Politècnica de València</span>
+    <h1 data-i18n="home_h1">¿Funcionan las ayudas públicas a las pymes?</h1>
+    <p class="lead" data-i18n="home_lead">Evaluamos programas españoles de apoyo empresarial con métodos modernos de inferencia causal y datos administrativos de decenas de miles de empresas. Resultados abiertos, interactivos y pensados para investigadores, responsables de políticas públicas y estudiantes.</p>
+    <div class="stats">
+      <div class="stat"><b>2</b><span data-i18n="stat1">programas públicos evaluados</span></div>
+      <div class="stat"><b data-i18n="stat2_n">65.131</b><span data-i18n="stat2">empresas en la mayor muestra</span></div>
+      <div class="stat"><b>2018–2024</b><span data-i18n="stat3">datos de panel empresa-año</span></div>
+      <div class="stat"><b>CC BY 4.0</b><span data-i18n="stat4">publicaciones en abierto</span></div>
+    </div>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn primary" href="#estudios" data-i18n="btn_explore">Explorar los estudios</a>
+      <a class="btn" href="#codigo" data-i18n="btn_code">Código y datos</a>
+    </div>
+  </div>
+</header>
+
+<section id="estudios">
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="papers_kicker">Nuestros estudios</div>
+    <h2 data-i18n="papers_h2">Dos programas, dos preguntas, evidencia causal</h2>
+    <p class="lead" style="color:var(--muted);max-width:780px" data-i18n="papers_lead">Cada estudio combina registros administrativos con un diseño de evaluación contrafactual. Aquí puedes leer los artículos, explorar los resultados de forma interactiva y acceder al código.</p>
+
+    <div class="grid2" style="margin-top:26px">
+
+      <article class="card paper-card">
+        <div class="tag-row">
+          <span class="tag navy">Matching (PSM)</span>
+          <span class="tag navy" data-i18n="tag_did">DiD escalonado · Callaway &amp; Sant'Anna</span>
+          <span class="tag">BDNS · SABI</span>
+        </div>
+        <h3 data-i18n="p1_title">Subvenciones a la inversión y rendimiento de las pymes</h3>
+        <p class="desc" data-i18n="p1_desc">¿Qué ocurre cuando una pyme recibe una ayuda directa a la inversión? Seguimos a 274 empresas subvencionadas (ayudas GBER, 2022–2024) y a un grupo de control emparejado durante el periodo 2018–2024, con un estimador doblemente robusto que respeta el calendario escalonado de las ayudas.</p>
+        <ul class="finding-list">
+          <li data-i18n-html="p1_f1"><strong>+19,8% en activos fijos</strong> (p&nbsp;&lt;&nbsp;0,01): las ayudas se convierten en inversión real.</li>
+          <li data-i18n-html="p1_f2">Sin efectos a corto plazo en ventas, empleo o salud financiera <em>para la empresa media</em>.</li>
+          <li data-i18n-html="p1_f3">En <strong>microempresas</strong> el efecto inversor casi se cuadruplica y aparece crecimiento del empleo (+7%).</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn teal" href="subvenciones.html" data-i18n="p1_btn">Explorar resultados →</a>
+          <a class="btn" href="https://doi.org/10.21203/rs.3.rs-9498631/v1" target="_blank" rel="noopener">Preprint (DOI)</a>
+          <a class="btn" href="papers/gil-ocana-2026-subvenciones-inversion-pymes.pdf" target="_blank">PDF</a>
+        </div>
+      </article>
+
+      <article class="card paper-card">
+        <div class="tag-row">
+          <span class="tag navy">Double ML · Causal forest</span>
+          <span class="tag navy">SHAP · Best Linear Projection</span>
+          <span class="tag">Kit Digital</span>
+        </div>
+        <h3 data-i18n="p2_title">Kit Digital: evaluación transparente con machine learning causal</h3>
+        <p class="desc" data-i18n="p2_desc">65.131 pymes, de las que 13.530 recibieron el bono digital en 2022. Estimamos efectos medios y heterogéneos sobre ingresos, valor añadido y empleo con bosques causales, y abrimos la «caja negra» con descomposiciones SHAP, proyecciones lineales interpretables y análisis de sensibilidad.</p>
+        <ul class="finding-list">
+          <li data-i18n-html="p2_f1"><strong>+4,3% de empleo</strong> a los dos años (p&nbsp;=&nbsp;0,010), un efecto que crece con el horizonte.</li>
+          <li data-i18n-html="p2_f2">Ingresos y valor añadido apuntan en positivo, pero <em>no sobreviven</em> a niveles plausibles de confusión no observada.</li>
+          <li data-i18n-html="p2_f3">El efecto se concentra en las <strong>empresas más pequeñas</strong> (&lt;3 empleados: +7,2% de empleo).</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn teal" href="kit-digital.html" data-i18n="p2_btn">Explorar resultados →</a>
+          <a class="btn" href="https://doi.org/10.21203/rs.3.rs-9912144/v1" target="_blank" rel="noopener">Preprint (DOI)</a>
+          <a class="btn" href="papers/gil-ocana-2026-kit-digital-causal-ml.pdf" target="_blank">PDF</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="method_kicker">Cómo trabajamos</div>
+    <h2 data-i18n="method_h2">Del registro administrativo a la evidencia causal</h2>
+    <div class="steps" style="margin-top:34px">
+      <div class="card step">
+        <h3 data-i18n="step1_h">Datos administrativos</h3>
+        <p data-i18n="step1_p">Cruzamos la Base de Datos Nacional de Subvenciones (BDNS) y los registros del programa Kit Digital con la información contable de SABI: balances, cuentas de resultados y empleo de cada empresa, año a año.</p>
+      </div>
+      <div class="card step">
+        <h3 data-i18n="step2_h">Diseño contrafactual</h3>
+        <p data-i18n="step2_p">Las ayudas no se reparten al azar. Construimos grupos de control creíbles con matching por puntuación de propensión y estimamos efectos con DiD escalonado (Callaway &amp; Sant'Anna), Double ML y bosques causales.</p>
+      </div>
+      <div class="card step">
+        <h3 data-i18n="step3_h">Transparencia y robustez</h3>
+        <p data-i18n="step3_p">Cada resultado pasa por pruebas placebo, especificaciones alternativas, análisis de sensibilidad a confusión no observada y herramientas de explicabilidad (SHAP, proyecciones lineales) antes de llegar a una recomendación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="aud_kicker">Para quién</div>
+    <h2 data-i18n="aud_h2">Una web, tres lectores</h2>
+    <div class="grid3" style="margin-top:22px">
+      <div class="card takeaway navy">
+        <h3 data-i18n="aud1_h">Investigadores</h3>
+        <p data-i18n="aud1_p">Preprints con DOI, detalles completos de identificación, diagnósticos de tendencias paralelas y solapamiento, y código de replicación. Métodos: Callaway–Sant'Anna, DML, causal forests, SHAP, BLP.</p>
+      </div>
+      <div class="card takeaway">
+        <h3 data-i18n="aud2_h">Responsables públicos</h3>
+        <p data-i18n="aud2_p">Respuestas directas: qué consiguen las ayudas, en qué empresas funcionan mejor y cómo afinar el diseño (tamaño de empresa, cuantía del bono). Cada gráfico se lee en menos de un minuto.</p>
+      </div>
+      <div class="card takeaway amber">
+        <h3 data-i18n="aud3_h">Estudiantes</h3>
+        <p data-i18n="aud3_p">Explicaciones paso a paso de qué es un contrafactual, por qué la comparación ingenua engaña y cómo funcionan el DiD escalonado y el machine learning causal, con simuladores interactivos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="codigo">
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="code_kicker">Ciencia en abierto</div>
+    <h2 data-i18n="code_h2">Código, datos y materiales</h2>
+    <p style="max-width:760px;color:var(--muted)" data-i18n="code_p">Trabajamos con R (did, MatchIt) y Python (EconML, scikit-learn, SHAP). Los artículos están publicados como preprints con licencia CC BY 4.0. Las fuentes de datos administrativas son públicas o accesibles bajo licencia.</p>
+    <div class="btn-row" style="margin-top:14px">
+      <a class="btn primary" href="https://github.com/EugeniGil" target="_blank" rel="noopener" data-i18n="code_gh">GitHub del grupo</a>
+      <a class="btn" href="https://www.pap.hacienda.gob.es/bdnstrans/GE/es/inicio" target="_blank" rel="noopener">BDNS</a>
+      <a class="btn" href="https://www.acelerapyme.gob.es/kit-digital" target="_blank" rel="noopener">Kit Digital · Acelera pyme</a>
+      <a class="btn" href="https://www.bvdinfo.com/en-gb/our-products/data/national/sabi" target="_blank" rel="noopener">SABI (Moody's / BvD)</a>
+      <a class="btn" href="https://bcallaway11.github.io/did/" target="_blank" rel="noopener">R · paquete did</a>
+      <a class="btn" href="https://econml.azurewebsites.net/" target="_blank" rel="noopener">Python · EconML</a>
+    </div>
+    <p class="notice" data-i18n="code_notice">Los repositorios de replicación específicos de cada artículo se publicarán próximamente; mientras tanto, escríbenos y compartimos el código bajo petición.</p>
+  </div>
+</section>
+
+<section id="equipo">
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="team_kicker">Equipo</div>
+    <h2 data-i18n="team_h2">Quiénes somos</h2>
+    <div class="authors" style="margin-top:22px">
+      <div class="card author">
+        <div class="avatar">EG</div>
+        <h3>Eugeni Gil-Ocaña</h3>
+        <div class="role" data-i18n="a1_role">Investigador doctoral · eSMART, UPV</div>
+        <div class="links">
+          <a href="https://orcid.org/0009-0006-8921-8365" target="_blank" rel="noopener">ORCID</a> ·
+          <a href="mailto:egiloca@doctor.upv.es">egiloca@doctor.upv.es</a>
+        </div>
+      </div>
+      <div class="card author">
+        <div class="avatar">AG</div>
+        <h3>Ana García-Bernabeu</h3>
+        <div class="role" data-i18n="a2_role">Catedrática · eSMART, UPV</div>
+        <div class="links">
+          <a href="https://orcid.org/0000-0003-3181-7745" target="_blank" rel="noopener">ORCID</a>
+        </div>
+      </div>
+      <div class="card author">
+        <div class="avatar">PP</div>
+        <h3>Pablo de Pedraza</h3>
+        <div class="role" data-i18n="a3_role">Investigador · eSMART, UPV</div>
+        <div class="links">
+          <a href="https://orcid.org/0000-0001-7290-4269" target="_blank" rel="noopener">ORCID</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div data-i18n-html="foot_left">© 2026 eSMART Research Center · Universitat Politècnica de València. Contenido bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>.</div>
+    <div data-i18n-html="foot_right">Construido con HTML, CSS y SVG, sin dependencias. <a href="mailto:egiloca@doctor.upv.es">Contacto</a></div>
+  </div>
+</footer>
+
+<script>
+window.PAGE_DICT = {
+  es: {
+    brand_sub: "Evaluación causal de políticas públicas",
+    nav_home: "Inicio", nav_p1: "Subvenciones a la inversión", nav_p2: "Kit Digital", nav_team: "Equipo",
+    home_h1: "¿Funcionan las ayudas públicas a las pymes?",
+    home_lead: "Evaluamos programas españoles de apoyo empresarial con métodos modernos de inferencia causal y datos administrativos de decenas de miles de empresas. Resultados abiertos, interactivos y pensados para investigadores, responsables de políticas públicas y estudiantes.",
+    stat1: "programas públicos evaluados", stat2: "empresas en la mayor muestra", stat2_n: "65.131", stat3: "datos de panel empresa-año", stat4: "publicaciones en abierto",
+    tag_did: "DiD escalonado · Callaway & Sant'Anna",
+    btn_explore: "Explorar los estudios", btn_code: "Código y datos",
+    papers_kicker: "Nuestros estudios",
+    papers_h2: "Dos programas, dos preguntas, evidencia causal",
+    papers_lead: "Cada estudio combina registros administrativos con un diseño de evaluación contrafactual. Aquí puedes leer los artículos, explorar los resultados de forma interactiva y acceder al código.",
+    p1_title: "Subvenciones a la inversión y rendimiento de las pymes",
+    p1_desc: "¿Qué ocurre cuando una pyme recibe una ayuda directa a la inversión? Seguimos a 274 empresas subvencionadas (ayudas GBER, 2022–2024) y a un grupo de control emparejado durante el periodo 2018–2024, con un estimador doblemente robusto que respeta el calendario escalonado de las ayudas.",
+    p1_f1: "<strong>+19,8% en activos fijos</strong> (p&nbsp;&lt;&nbsp;0,01): las ayudas se convierten en inversión real.",
+    p1_f2: "Sin efectos a corto plazo en ventas, empleo o salud financiera <em>para la empresa media</em>.",
+    p1_f3: "En <strong>microempresas</strong> el efecto inversor casi se cuadruplica y aparece crecimiento del empleo (+7%).",
+    p1_btn: "Explorar resultados →",
+    p2_title: "Kit Digital: evaluación transparente con machine learning causal",
+    p2_desc: "65.131 pymes, de las que 13.530 recibieron el bono digital en 2022. Estimamos efectos medios y heterogéneos sobre ingresos, valor añadido y empleo con bosques causales, y abrimos la «caja negra» con descomposiciones SHAP, proyecciones lineales interpretables y análisis de sensibilidad.",
+    p2_f1: "<strong>+4,3% de empleo</strong> a los dos años (p&nbsp;=&nbsp;0,010), un efecto que crece con el horizonte.",
+    p2_f2: "Ingresos y valor añadido apuntan en positivo, pero <em>no sobreviven</em> a niveles plausibles de confusión no observada.",
+    p2_f3: "El efecto se concentra en las <strong>empresas más pequeñas</strong> (&lt;3 empleados: +7,2% de empleo).",
+    p2_btn: "Explorar resultados →",
+    method_kicker: "Cómo trabajamos",
+    method_h2: "Del registro administrativo a la evidencia causal",
+    step1_h: "Datos administrativos",
+    step1_p: "Cruzamos la Base de Datos Nacional de Subvenciones (BDNS) y los registros del programa Kit Digital con la información contable de SABI: balances, cuentas de resultados y empleo de cada empresa, año a año.",
+    step2_h: "Diseño contrafactual",
+    step2_p: "Las ayudas no se reparten al azar. Construimos grupos de control creíbles con matching por puntuación de propensión y estimamos efectos con DiD escalonado (Callaway & Sant'Anna), Double ML y bosques causales.",
+    step3_h: "Transparencia y robustez",
+    step3_p: "Cada resultado pasa por pruebas placebo, especificaciones alternativas, análisis de sensibilidad a confusión no observada y herramientas de explicabilidad (SHAP, proyecciones lineales) antes de llegar a una recomendación.",
+    aud_kicker: "Para quién", aud_h2: "Una web, tres lectores",
+    aud1_h: "Investigadores",
+    aud1_p: "Preprints con DOI, detalles completos de identificación, diagnósticos de tendencias paralelas y solapamiento, y código de replicación. Métodos: Callaway–Sant'Anna, DML, causal forests, SHAP, BLP.",
+    aud2_h: "Responsables públicos",
+    aud2_p: "Respuestas directas: qué consiguen las ayudas, en qué empresas funcionan mejor y cómo afinar el diseño (tamaño de empresa, cuantía del bono). Cada gráfico se lee en menos de un minuto.",
+    aud3_h: "Estudiantes",
+    aud3_p: "Explicaciones paso a paso de qué es un contrafactual, por qué la comparación ingenua engaña y cómo funcionan el DiD escalonado y el machine learning causal, con simuladores interactivos.",
+    code_kicker: "Ciencia en abierto", code_h2: "Código, datos y materiales",
+    code_p: "Trabajamos con R (did, MatchIt) y Python (EconML, scikit-learn, SHAP). Los artículos están publicados como preprints con licencia CC BY 4.0. Las fuentes de datos administrativas son públicas o accesibles bajo licencia.",
+    code_gh: "GitHub del grupo",
+    code_notice: "Los repositorios de replicación específicos de cada artículo se publicarán próximamente; mientras tanto, escríbenos y compartimos el código bajo petición.",
+    team_kicker: "Equipo", team_h2: "Quiénes somos",
+    a1_role: "Investigador doctoral · eSMART, UPV",
+    a2_role: "Catedrática · eSMART, UPV",
+    a3_role: "Investigador · eSMART, UPV",
+    foot_left: "© 2026 eSMART Research Center · Universitat Politècnica de València. Contenido bajo licencia <a href='https://creativecommons.org/licenses/by/4.0/deed.es' target='_blank' rel='noopener'>CC BY 4.0</a>.",
+    foot_right: "Construido con HTML, CSS y SVG, sin dependencias. <a href='mailto:egiloca@doctor.upv.es'>Contacto</a>"
+  },
+  en: {
+    brand_sub: "Causal evaluation of public policies",
+    nav_home: "Home", nav_p1: "Investment subsidies", nav_p2: "Kit Digital", nav_team: "Team",
+    home_h1: "Do public subsidies for SMEs actually work?",
+    home_lead: "We evaluate Spanish business-support programmes using modern causal inference methods and administrative data on tens of thousands of firms. Open, interactive results designed for researchers, policy makers and students.",
+    stat1: "public programmes evaluated", stat2: "firms in the largest sample", stat2_n: "65,131", stat3: "firm-year panel data", stat4: "open-access publications",
+    tag_did: "Staggered DiD · Callaway & Sant'Anna",
+    btn_explore: "Explore the studies", btn_code: "Code & data",
+    papers_kicker: "Our studies",
+    papers_h2: "Two programmes, two questions, causal evidence",
+    papers_lead: "Each study combines administrative records with a counterfactual evaluation design. Here you can read the papers, explore the results interactively and access the code.",
+    p1_title: "Investment subsidies and SME performance",
+    p1_desc: "What happens when an SME receives a direct investment grant? We follow 274 subsidised firms (GBER aid, 2022–2024) and a matched control group over 2018–2024, using a doubly robust estimator that respects the staggered timing of the grants.",
+    p1_f1: "<strong>+19.8% in fixed assets</strong> (p&nbsp;&lt;&nbsp;0.01): grants translate into real investment.",
+    p1_f2: "No short-run effects on revenue, employment or financial health <em>for the average firm</em>.",
+    p1_f3: "Among <strong>micro-enterprises</strong> the investment effect nearly quadruples and employment growth appears (+7%).",
+    p1_btn: "Explore the results →",
+    p2_title: "Kit Digital: transparent policy evaluation with causal machine learning",
+    p2_desc: "65,131 SMEs, of which 13,530 received the digital voucher in 2022. We estimate average and heterogeneous effects on revenue, value added and employment with causal forests, and open the black box with SHAP decompositions, interpretable linear projections and sensitivity analysis.",
+    p2_f1: "<strong>+4.3% employment</strong> after two years (p&nbsp;=&nbsp;0.010), an effect that grows with the horizon.",
+    p2_f2: "Revenue and value added point upward but <em>do not survive</em> plausible levels of unobserved confounding.",
+    p2_f3: "The response concentrates among the <strong>smallest firms</strong> (&lt;3 employees: +7.2% employment).",
+    p2_btn: "Explore the results →",
+    method_kicker: "How we work",
+    method_h2: "From administrative records to causal evidence",
+    step1_h: "Administrative data",
+    step1_p: "We link the Spanish National Subsidies Database (BDNS) and Kit Digital programme records with SABI accounting data: balance sheets, income statements and employment for each firm, year by year.",
+    step2_h: "Counterfactual design",
+    step2_p: "Grants are not handed out at random. We build credible control groups with propensity score matching and estimate effects with staggered DiD (Callaway & Sant'Anna), Double ML and causal forests.",
+    step3_h: "Transparency & robustness",
+    step3_p: "Every result goes through placebo tests, alternative specifications, sensitivity analysis to unobserved confounding and explainability tools (SHAP, linear projections) before becoming a recommendation.",
+    aud_kicker: "Who it's for", aud_h2: "One site, three readers",
+    aud1_h: "Researchers",
+    aud1_p: "Preprints with DOIs, full identification details, parallel-trends and overlap diagnostics, and replication code. Methods: Callaway–Sant'Anna, DML, causal forests, SHAP, BLP.",
+    aud2_h: "Policy makers",
+    aud2_p: "Straight answers: what the grants achieve, which firms respond most, and how to fine-tune the design (firm size, voucher amount). Every chart reads in under a minute.",
+    aud3_h: "Students",
+    aud3_p: "Step-by-step explanations of what a counterfactual is, why naive comparisons mislead, and how staggered DiD and causal machine learning work — with interactive simulators.",
+    code_kicker: "Open science", code_h2: "Code, data & materials",
+    code_p: "We work in R (did, MatchIt) and Python (EconML, scikit-learn, SHAP). The papers are published as CC BY 4.0 preprints. The administrative data sources are public or available under licence.",
+    code_gh: "Group GitHub",
+    code_notice: "Paper-specific replication repositories will be published soon; in the meantime, write to us and we will share the code on request.",
+    team_kicker: "Team", team_h2: "Who we are",
+    a1_role: "Doctoral researcher · eSMART, UPV",
+    a2_role: "Full professor · eSMART, UPV",
+    a3_role: "Researcher · eSMART, UPV",
+    foot_left: "© 2026 eSMART Research Center · Universitat Politècnica de València. Content licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noopener'>CC BY 4.0</a>.",
+    foot_right: "Built with plain HTML, CSS and SVG — no dependencies. <a href='mailto:egiloca@doctor.upv.es'>Contact</a>"
+  }
+};
+</script>
+<script src="assets/js/i18n.js"></script>
+</body>
+</html>

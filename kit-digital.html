@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit Digital: evaluación con machine learning causal · eSMART UPV</title>
+<meta name="description" content="Evaluación transparente del programa Kit Digital con machine learning causal: Double ML, bosques causales, SHAP y análisis de sensibilidad sobre 65.131 pymes españolas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">eSMART · UPV<small data-i18n="brand_sub">Evaluación causal de políticas públicas</small></div>
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav_home">Inicio</a>
+      <a href="subvenciones.html" data-i18n="nav_p1">Subvenciones a la inversión</a>
+      <a href="kit-digital.html" class="active" data-i18n="nav_p2">Kit Digital</a>
+      <a href="index.html#equipo" data-i18n="nav_team">Equipo</a>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Idioma">
+      <button data-lang="es" class="active">ES</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero hero-paper">
+  <div class="wrap">
+    <span class="kicker" data-i18n="hero_kicker">Estudio 2 · Machine learning causal transparente</span>
+    <h1 data-i18n="hero_h1">Kit Digital: ¿qué consiguió el bono digital?</h1>
+    <p class="lead" data-i18n="hero_lead">El Kit Digital repartió bonos de digitalización a miles de pymes. Con 65.131 empresas y bosques causales estimamos su efecto sobre ingresos, valor añadido y empleo — y abrimos la «caja negra» del modelo para que cualquiera pueda auditar el resultado.</p>
+    <div class="stats">
+      <div class="stat"><b data-i18n="stat1_n">65.131</b><span data-i18n="stat1">pymes analizadas</span></div>
+      <div class="stat"><b data-i18n="stat2_n">13.530</b><span data-i18n="stat2">con bono en 2022</span></div>
+      <div class="stat"><b data-i18n="stat3_n">+4,3%</b><span data-i18n="stat3">empleo a los 2 años (p = 0,010)</span></div>
+      <div class="stat"><b>3</b><span data-i18n="stat4">estimadores que coinciden</span></div>
+    </div>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn teal" href="#resultados" data-i18n="btn_results">Ir a los resultados</a>
+      <a class="btn" style="background:#fff" href="https://doi.org/10.21203/rs.3.rs-9912144/v1" target="_blank" rel="noopener" data-i18n="btn_paper">Leer el artículo (DOI)</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== THE PROBLEM ===================== -->
+<section>
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="prob_kicker">El reto</div>
+    <h2 data-i18n="prob_h2">Flexibilidad sin caja negra</h2>
+    <div class="grid2" style="align-items:start">
+      <div>
+        <p data-i18n="prob_p1">El machine learning causal permite estimar no solo el efecto medio de una política, sino cómo varía entre receptores: ¿responden igual una empresa de 2 empleados y una de 40? Esa flexibilidad tiene un coste: el estimador se convierte en una caja negra difícil de escrutar, algo incómodo cuando se deciden recursos públicos.</p>
+        <p data-i18n="prob_p2">Nuestra propuesta: emparejar la estimación flexible con dispositivos explícitos de transparencia. Cada efecto estimado viene acompañado de una explicación (¿qué características de la empresa llevan al modelo a predecirle un efecto mayor?), de un resumen interpretable con inferencia válida y de una prueba de estrés frente a confusión no observada.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="pipe_h">El pipeline en cuatro capas</h3>
+        <ol style="margin:10px 0 0;padding-left:22px;line-height:1.9">
+          <li data-i18n-html="pipe_1"><strong>Estimar:</strong> Double ML + bosque causal → efecto medio (ATE) y efecto por empresa (CATE) con inferencia válida.</li>
+          <li data-i18n-html="pipe_2"><strong>Explicar (XAI):</strong> descomposición SHAP sobre un modelo subrogado → qué variables mueven los efectos estimados.</li>
+          <li data-i18n-html="pipe_3"><strong>Interpretar (IAI):</strong> proyección lineal (BLP) y efectos por segmento de tamaño, con errores estándar.</li>
+          <li data-i18n-html="pipe_4"><strong>Estresar:</strong> sensibilidad a confusión no observada (Chernozhukov–Cinelli) y re-estimación con DiD emparejado y DiD clásico.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESULTS ===================== -->
+<section class="alt" id="resultados">
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="res_kicker">Resultados</div>
+    <h2 data-i18n="res_h2">El efecto medio: positivo, pequeño y creciente</h2>
+    <p style="max-width:780px;color:var(--muted)" data-i18n="res_lead">Efecto medio del tratamiento (ATE) en puntos logarítmicos ≈ cambio proporcional. Intervalos al 95%; pasa el cursor para ver los detalles. Solo el empleo a dos años es significativo al 5%.</p>
+
+    <div class="card chart-block">
+      <div class="chart-head">
+        <h3 data-i18n="ate_h">Efecto medio por variable y horizonte</h3>
+      </div>
+      <div id="chart-ate" class="chart-svg-wrap"></div>
+      <div class="sig-key">
+        <span><i style="background:#0e7c66"></i><span data-i18n="key_sig">Significativo (p &lt; 0,05)</span></span>
+        <span><i style="background:#c8772d"></i><span data-i18n="key_marg">Marginal (p &lt; 0,10)</span></span>
+        <span><i style="background:#9aa3ad"></i><span data-i18n="key_ns">No significativo</span></span>
+      </div>
+      <p class="chart-note" data-i18n-html="ate_note"><strong>Lectura:</strong> todos los efectos son positivos y crecen de t+1 a t+2, pero solo el empleo a dos años (+4,3%, p = 0,010) se distingue de cero con claridad. Ingresos y valor añadido deben leerse como sugerentes. Fuente: Tabla 2 del artículo.</p>
+      <h3 style="margin-top:26px" data-i18n="pos_h">¿Cuántas empresas tienen efecto previsto positivo?</h3>
+      <div class="pos-bars" id="pos-bars"></div>
+      <p class="chart-note" data-i18n="pos_note">Porcentaje de empresas con efecto individual estimado (CATE) mayor que cero. El bosque causal estima un efecto para cada una de las ~40.000 empresas de la muestra efectiva. Fuente: Tabla 3 del artículo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HETEROGENEITY ===================== -->
+<section>
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="het_kicker">Heterogeneidad</div>
+    <h2 data-i18n="het_h2">¿Quién se beneficia? Las empresas más pequeñas</h2>
+
+    <div class="card chart-block">
+      <div class="chart-head">
+        <h3 data-i18n="seg_h">Efecto medio por segmento de tamaño</h3>
+        <div class="seg" id="hz-seg">
+          <button data-hz="h1" data-i18n="hz_1">t+1 (2023)</button>
+          <button data-hz="h2" class="active" data-i18n="hz_2">t+2 (2024)</button>
+        </div>
+      </div>
+      <div class="legend" id="seg-legend"></div>
+      <div id="chart-seg" class="chart-svg-wrap"></div>
+      <p class="chart-note" data-i18n-html="seg_note"><strong>Lectura:</strong> en las seis especificaciones el efecto cae de forma monótona con el tamaño: las microempresas (&lt;3 empleados) ganan +7,2% de empleo a dos años (p &lt; 0,01), las de 3–9 un +5,9% y las de 10–49 un +2,9%. La proyección lineal (BLP) confirma el patrón: el empleo inicial entra con coeficiente negativo y muy significativo. Fuente: Tabla 5 del artículo.</p>
+    </div>
+
+    <div class="card chart-block">
+      <h3 data-i18n="shap_h">Abrir la caja negra: tres empresas reales, tres explicaciones</h3>
+      <p style="color:var(--muted);font-size:.95rem" data-i18n="shap_p">La descomposición SHAP explica, empresa a empresa, por qué el modelo le asigna un efecto mayor o menor que la media (+2,3% en ingresos a t+1). El patrón es sistemático: a menor escala previa (ingresos, activos, plantilla), mayor efecto estimado. Sector y región apenas aportan.</p>
+      <div class="firm-cards">
+        <div class="card firm-card">
+          <div class="cate neg">−3,0%</div>
+          <h4 data-i18n="firm1_h" style="margin:.3em 0">Empresa con efecto bajo</h4>
+          <p data-i18n="firm1_p">Ingresos y activos previos altos: el modelo le resta efecto. Para empresas ya consolidadas, el bono apenas cambia su trayectoria de ventas.</p>
+        </div>
+        <div class="card firm-card">
+          <div class="cate mid">+1,3%</div>
+          <h4 data-i18n="firm2_h" style="margin:.3em 0">Empresa mediana del reparto</h4>
+          <p data-i18n="firm2_p">Características próximas a la media: su efecto estimado queda cerca del efecto medio de la población (+2,3%).</p>
+        </div>
+        <div class="card firm-card">
+          <div class="cate pos">+6,9%</div>
+          <h4 data-i18n="firm3_h" style="margin:.3em 0">Empresa con efecto alto</h4>
+          <p data-i18n="firm3_p">Ingresos y activos previos bajos: el modelo le suma efecto. Las empresas pequeñas y poco digitalizadas son las que más recorrido tienen.</p>
+        </div>
+      </div>
+      <p class="chart-note" data-i18n="shap_note">Ejemplos reales del artículo (Figura 7, ingresos a t+1): descomposiciones SHAP de tres empresas de la cola baja, el centro y la cola alta de la distribución de efectos. SHAP describe el modelo estimado; no es una descomposición causal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STRESS TESTS ===================== -->
+<section class="alt">
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="rob_kicker">Pruebas de estrés</div>
+    <h2 data-i18n="rob_h2">¿Qué resultados sobreviven al escrutinio?</h2>
+
+    <div class="grid2" style="align-items:start;margin-top:22px">
+      <div class="card chart-block" style="margin-top:0">
+        <h3 data-i18n="rv_h">Sensibilidad a confusión no observada</h3>
+        <p style="color:var(--muted);font-size:.9rem" data-i18n="rv_p">El valor de robustez (RV) indica qué fracción de la variación residual tendría que explicar un factor no observado para anular el efecto. Por encima del umbral de referencia del 3%, el resultado se considera robusto a confusión moderada.</p>
+        <div id="chart-rv" class="chart-svg-wrap"></div>
+        <p class="chart-note" data-i18n-html="rv_note"><strong>Lectura:</strong> solo el empleo supera el umbral (RV = 3,1% en t+1 y 4,5% en t+2). El signo de ingresos y valor añadido podría revertirse con un confusor modesto: por eso los presentamos como sugerentes, no concluyentes. Fuente: Tabla 6 del artículo.</p>
+      </div>
+      <div class="card chart-block" style="margin-top:0">
+        <h3 data-i18n="alt_h">Tres estimadores, una misma historia</h3>
+        <p style="color:var(--muted);font-size:.9rem" data-i18n="alt_p">Re-estimamos el efecto con dos diseños alternativos que descansan en supuestos distintos: DiD emparejado y DiD clásico a dos periodos. Los tres coinciden en signo y magnitud aproximada.</p>
+        <div class="legend" id="alt-legend"></div>
+        <div id="chart-alt" class="chart-svg-wrap"></div>
+        <p class="chart-note" data-i18n-html="alt_note"><strong>Lectura:</strong> el efecto sobre el empleo a dos años es positivo y significativo con los tres métodos. Fuente: Tabla 7 del artículo. Para estos estimadores la significación se muestra con estrellas (*** p &lt; 0,01, ** p &lt; 0,05, * p &lt; 0,10).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== POLICY ===================== -->
+<section>
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="pol_kicker">Implicaciones</div>
+    <h2 data-i18n="pol_h2">Qué significa esto para el programa</h2>
+    <div class="takeaways" style="margin-top:22px">
+      <div class="card takeaway">
+        <h3 data-i18n="pol1_h">El bono digital crea empleo, despacio</h3>
+        <p data-i18n="pol1_p">+2,7% al año y +4,3% a los dos años: el efecto crece con el horizonte. Es modesto pero robusto a confusión, a estimadores alternativos y consistente en el 93% de las empresas.</p>
+      </div>
+      <div class="card takeaway navy">
+        <h3 data-i18n="pol2_h">Dirigir el bono a las más pequeñas</h3>
+        <p data-i18n="pol2_p">El gradiente de tamaño es sistemático en SHAP, BLP y efectos por segmento: las microempresas de menos de 3 empleados duplican el efecto de las de 10–49. La priorización por tamaño tiene respaldo empírico directo.</p>
+      </div>
+      <div class="card takeaway amber">
+        <h3 data-i18n="pol3_h">Un ML causal auditable es posible</h3>
+        <p data-i18n="pol3_p">La combinación estimación flexible + explicación + interpretación + sensibilidad permite usar machine learning en evaluación pública sin renunciar a la rendición de cuentas que exige la decisión sobre recursos públicos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CITE ===================== -->
+<section class="alt">
+  <div class="wrap narrow">
+    <h2 data-i18n="cite_h">Cómo citar este trabajo</h2>
+    <div class="cite-box">
+      <button class="btn copy-btn" data-copy="cite1" data-i18n="btn_copy">Copiar</button>
+      <span class="cite-text" id="cite1">Gil-Ocaña, E., García-Bernabeu, A., &amp; de Pedraza, P. (2026). Transparent policy evaluation through causal machine learning: An application to SME digital subsidies. Research Square (preprint). https://doi.org/10.21203/rs.3.rs-9912144/v1</span>
+    </div>
+    <div class="btn-row" style="margin-top:16px">
+      <a class="btn primary" href="https://doi.org/10.21203/rs.3.rs-9912144/v1" target="_blank" rel="noopener" data-i18n="btn_doi">Preprint con DOI</a>
+      <a class="btn" href="papers/gil-ocana-2026-kit-digital-causal-ml.pdf" target="_blank" data-i18n="btn_pdf">Descargar PDF</a>
+      <a class="btn" href="subvenciones.html" data-i18n="btn_prev">← Estudio anterior: subvenciones a la inversión</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div data-i18n-html="foot_left">© 2026 eSMART Research Center · Universitat Politècnica de València. Contenido bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>.</div>
+    <div><a href="index.html" data-i18n="foot_back">← Volver al inicio</a></div>
+  </div>
+</footer>
+
+<script src="assets/js/kit-digital-dict.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/kit-digital.js"></script>
+</body>
+</html>

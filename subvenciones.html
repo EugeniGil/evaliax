@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subvenciones a la inversión en pymes · eSMART UPV</title>
+<meta name="description" content="Evaluación causal de las subvenciones a la inversión en pymes españolas (BDNS + SABI, 2018-2024) con matching y diferencias-en-diferencias escalonado. Resultados interactivos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">eSMART · UPV<small data-i18n="brand_sub">Evaluación causal de políticas públicas</small></div>
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav_home">Inicio</a>
+      <a href="subvenciones.html" class="active" data-i18n="nav_p1">Subvenciones a la inversión</a>
+      <a href="kit-digital.html" data-i18n="nav_p2">Kit Digital</a>
+      <a href="index.html#equipo" data-i18n="nav_team">Equipo</a>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Idioma">
+      <button data-lang="es" class="active">ES</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero hero-paper">
+  <div class="wrap">
+    <span class="kicker" data-i18n="hero_kicker">Estudio 1 · Matching + DiD escalonado</span>
+    <h1 data-i18n="hero_h1">¿Qué consigue una subvención a la inversión?</h1>
+    <p class="lead" data-i18n="hero_lead">Seguimos a 274 pymes españolas que recibieron ayudas directas a la inversión (régimen GBER) entre 2022 y 2024, y las comparamos con empresas gemelas que no las recibieron. Esto es lo que encontramos.</p>
+    <div class="stats">
+      <div class="stat"><b>274</b><span data-i18n="stat1">empresas subvencionadas</span></div>
+      <div class="stat"><b data-i18n="stat2_n">6.884</b><span data-i18n="stat2">candidatas a control</span></div>
+      <div class="stat"><b data-i18n="stat3_n">+19,8%</b><span data-i18n="stat3">activos fijos (p &lt; 0,01)</span></div>
+      <div class="stat"><b>×4</b><span data-i18n="stat4">efecto en microempresas</span></div>
+    </div>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn teal" href="#resultados" data-i18n="btn_results">Ir a los resultados</a>
+      <a class="btn" style="background:#fff" href="https://doi.org/10.21203/rs.3.rs-9498631/v1" target="_blank" rel="noopener" data-i18n="btn_paper">Leer el artículo (DOI)</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== THE PROBLEM + SIMULATOR ===================== -->
+<section>
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="prob_kicker">El reto metodológico</div>
+    <h2 data-i18n="prob_h2">Comparar bien o engañarse: por qué hace falta un contrafactual</h2>
+    <div class="grid2" style="align-items:start">
+      <div>
+        <p data-i18n="prob_p1">Las ayudas no se sortean: las piden —y las obtienen— empresas que ya eran distintas antes de recibirlas. Si comparamos sin más a subvencionadas con no subvencionadas, mezclamos el efecto de la ayuda con esas diferencias previas. Es el sesgo de selección.</p>
+        <p data-i18n="prob_p2">Nuestra estrategia tiene dos piezas. Primero, matching: para cada empresa subvencionada buscamos una «gemela» del mismo sector y tamaño, con la misma trayectoria previa. Después, diferencias-en-diferencias: medimos cómo cambia cada grupo tras la ayuda, de modo que cualquier diferencia estable queda cancelada.</p>
+        <p data-i18n="prob_p3">Como las ayudas llegan en oleadas (2022, 2023, 2024), usamos el estimador de Callaway y Sant'Anna (2021), que evita los sesgos de los DiD clásicos cuando el tratamiento es escalonado y los efectos cambian entre cohortes.</p>
+        <p class="notice" data-i18n="sim_note">El gráfico usa datos simulados con fines didácticos (efecto verdadero = +0,20). Los resultados reales del estudio están más abajo.</p>
+      </div>
+      <div class="card">
+        <div class="chart-head">
+          <h3 data-i18n="sim_h">Pruébalo: ¿a quién comparamos?</h3>
+          <div class="seg" id="sim-seg">
+            <button data-mode="naive" class="active" data-i18n="sim_naive">Comparación ingenua</button>
+            <button data-mode="matched" data-i18n="sim_matched">Con matching</button>
+          </div>
+        </div>
+        <div id="sim-chart" class="chart-svg-wrap"></div>
+        <div id="sim-verdict" class="notice" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== METHOD PIPELINE ===================== -->
+<section class="alt">
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="met_kicker">El método en tres pasos</div>
+    <h2 data-i18n="met_h2">De dos bases administrativas a un efecto causal</h2>
+    <div class="steps" style="margin-top:34px">
+      <div class="card step">
+        <h3 data-i18n="met1_h">Unir BDNS y SABI</h3>
+        <p data-i18n="met1_p">La Base de Datos Nacional de Subvenciones registra cada ayuda GBER (importe, fecha, norma). La cruzamos con SABI para reconstruir balances, ventas y empleo de cada empresa entre 2018 y 2024.</p>
+      </div>
+      <div class="card step">
+        <h3 data-i18n="met2_h">Emparejar empresas gemelas</h3>
+        <p data-i18n="met2_p">Matching por puntuación de propensión con coincidencia exacta de sector: las 274 tratadas se emparejan con controles del mismo sector con tamaño, productividad y trayectoria previa comparables. Sin tendencias previas significativas en t−1.</p>
+      </div>
+      <div class="card step">
+        <h3 data-i18n="met3_h">Estimar ATT(g,t) doblemente robusto</h3>
+        <p data-i18n="met3_p">El estimador de Callaway–Sant'Anna calcula el efecto para cada cohorte y año, usando solo empresas nunca tratadas como control, y lo agrega. «Doblemente robusto»: basta con que el modelo de resultados o el de propensión esté bien especificado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESULTS EXPLORER ===================== -->
+<section id="resultados">
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="res_kicker">Explorador de resultados</div>
+    <h2 data-i18n="res_h2">Los efectos, gráfico a gráfico</h2>
+    <p style="max-width:780px;color:var(--muted)" data-i18n="res_lead">Cada punto es un efecto medio del tratamiento sobre las tratadas (ATT) con su intervalo de confianza al 95%. Si el intervalo cruza la línea de cero, el efecto no es estadísticamente distinguible de cero. Pasa el cursor por los puntos para ver los detalles.</p>
+
+    <div class="seg" id="res-tabs" style="margin:18px 0 6px">
+      <button data-tab="main" class="active" data-i18n="tab_main">Efecto medio</button>
+      <button data-tab="size" data-i18n="tab_size">Por tamaño</button>
+      <button data-tab="dose" data-i18n="tab_dose">Dosis–respuesta</button>
+      <button data-tab="rob" data-i18n="tab_rob">Robustez</button>
+    </div>
+
+    <!-- TAB: main -->
+    <div class="card chart-block panel" id="panel-main">
+      <div class="chart-head">
+        <h3 data-i18n="main_h">Efecto medio sobre las 274 empresas tratadas</h3>
+        <div class="seg" id="est-seg">
+          <button data-est="dr" class="active" data-i18n="est_dr">Doblemente robusto</button>
+          <button data-est="or" data-i18n="est_or">Regresión de resultados</button>
+        </div>
+      </div>
+      <div id="chart-main" class="chart-svg-wrap"></div>
+      <div class="sig-key">
+        <span><i style="background:#0e7c66"></i><span data-i18n="key_sig">Significativo (p &lt; 0,05)</span></span>
+        <span><i style="background:#c8772d"></i><span data-i18n="key_marg">Marginal (p &lt; 0,10)</span></span>
+        <span><i style="background:#9aa3ad"></i><span data-i18n="key_ns">No significativo</span></span>
+      </div>
+      <p class="chart-note" data-i18n-html="main_note"><strong>Lectura:</strong> el único efecto claro está en los activos fijos: +0,198 puntos logarítmicos ≈ +21,9%. Ventas, empleo y ratios financieros no se mueven de forma detectable en los dos años posteriores a la ayuda. Fuente: Tabla 2 del artículo; errores estándar agrupados por empresa; 3.500 observaciones.</p>
+    </div>
+
+    <!-- TAB: size -->
+    <div class="card chart-block panel" id="panel-size" hidden>
+      <div class="chart-head">
+        <h3 data-i18n="size_h">Microempresas frente al resto</h3>
+      </div>
+      <div class="legend" id="size-legend"></div>
+      <div id="chart-size" class="chart-svg-wrap"></div>
+      <p class="chart-note" data-i18n-html="size_note"><strong>Lectura:</strong> en las microempresas (&lt;10 empleados) la ayuda aumenta los activos fijos un 40% (ATT = 0,337, p &lt; 0,01) y el empleo un 7% (p = 0,043). En las empresas de 10 o más empleados el efecto inversor es cuatro veces menor y solo marginalmente significativo; todo lo demás es indistinguible de cero. Fuente: Tabla 3 del artículo.</p>
+    </div>
+
+    <!-- TAB: dose -->
+    <div class="card chart-block panel" id="panel-dose" hidden>
+      <div class="chart-head">
+        <h3 data-i18n="dose_h">¿Importa la cuantía? Terciles de ayuda en microempresas</h3>
+        <select class="ctrl" id="dose-outcome" aria-label="Variable"></select>
+      </div>
+      <div id="chart-dose" class="chart-svg-wrap"></div>
+      <p class="chart-note" data-i18n-html="dose_note"><strong>Lectura:</strong> el efecto sobre los activos fijos crece de forma monótona con la cuantía: +27% en el tercil bajo, +40% en el medio y +86% en el alto, siempre significativo. Fuente: Tabla 4 del artículo (107 microempresas receptoras).</p>
+      <h3 style="margin-top:26px" data-i18n="euro_h">En euros: inversión adicional por cada grupo</h3>
+      <div class="euro-cards">
+        <div class="card euro-card">
+          <div class="dose-name" data-i18n="euro1_name">Tercil bajo</div>
+          <div class="dose-range" data-i18n="euro1_range">Ayudas ≤ 7.056 € · mediana 3.347 €</div>
+          <b>≈ +38.900 €</b>
+          <small data-i18n="euro1_roi">de activos fijos adicionales (+27%) · ≈ 13,4 € por euro de ayuda</small>
+        </div>
+        <div class="card euro-card">
+          <div class="dose-name" data-i18n="euro2_name">Tercil medio</div>
+          <div class="dose-range" data-i18n="euro2_range">7.056 € – 23.805 € · mediana 15.034 €</div>
+          <b>≈ +48.700 €</b>
+          <small data-i18n="euro2_roi">de activos fijos adicionales (+40%) · ≈ 3,0 € por euro de ayuda</small>
+        </div>
+        <div class="card euro-card">
+          <div class="dose-name" data-i18n="euro3_name">Tercil alto</div>
+          <div class="dose-range" data-i18n="euro3_range">Ayudas &gt; 23.805 € · mediana 67.444 €</div>
+          <b>≈ +231.000 €</b>
+          <small data-i18n="euro3_roi">de activos fijos adicionales (+86%) · ≈ 5,0 € por euro de ayuda</small>
+        </div>
+      </div>
+      <p class="chart-note" data-i18n="euro_note">Cálculo: ATT aplicado a la mediana de activos fijos previos de cada grupo. En los tres grupos la inversión inducida supera con claridad el importe de la transferencia pública.</p>
+    </div>
+
+    <!-- TAB: robustness -->
+    <div class="card chart-block panel" id="panel-rob" hidden>
+      <div class="chart-head">
+        <h3 data-i18n="rob_h">¿Depende el resultado del algoritmo de matching?</h3>
+      </div>
+      <div class="legend" id="rob-legend"></div>
+      <div id="chart-rob" class="chart-svg-wrap"></div>
+      <p class="chart-note" data-i18n-html="rob_note"><strong>Lectura:</strong> el efecto sobre activos fijos (0,174–0,219, siempre p &lt; 0,01) sobrevive a matching con 2 y 3 vecinos y a distancia de Mahalanobis. Fuente: Tabla 5 del artículo.</p>
+      <div class="chart-head" style="margin-top:26px">
+        <h3 data-i18n="plac_h">Prueba placebo: tratamiento ficticio dos años antes</h3>
+      </div>
+      <div id="chart-plac" class="chart-svg-wrap"></div>
+      <p class="chart-note" data-i18n-html="plac_note"><strong>Lectura:</strong> con fechas de tratamiento ficticias no debería aparecer ningún efecto. Seis de siete variables pasan la prueba; los ingresos muestran un coeficiente pequeño pero significativo (0,058, p = 0,037), por lo que el resultado nulo sobre ventas debe interpretarse con cautela — lo señalamos en el propio artículo. Fuente: Tabla 6.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== POLICY ===================== -->
+<section class="alt">
+  <div class="wrap">
+    <div class="section-kicker" data-i18n="pol_kicker">Implicaciones</div>
+    <h2 data-i18n="pol_h2">Qué significa esto para el diseño de las ayudas</h2>
+    <div class="takeaways" style="margin-top:22px">
+      <div class="card takeaway">
+        <h3 data-i18n="pol1_h">Las ayudas compran inversión, no peso muerto</h3>
+        <p data-i18n="pol1_p">El capital fijo de las empresas tratadas crece ≈20% y el efecto sobrevive a todas las pruebas. En microempresas, cada euro de ayuda viene acompañado de entre 3 y 13 euros de inversión adicional.</p>
+      </div>
+      <div class="card takeaway navy">
+        <h3 data-i18n="pol2_h">El tamaño de la empresa importa (mucho)</h3>
+        <p data-i18n="pol2_p">El efecto se concentra en empresas de menos de 10 empleados, donde además aparece empleo (+7%). Para empresas mayores, la ayuda apenas mueve la aguja: focalizar puede multiplicar el impacto por euro público.</p>
+      </div>
+      <div class="card takeaway amber">
+        <h3 data-i18n="pol3_h">Dos años es pronto para ver ventas</h3>
+        <p data-i18n="pol3_p">La inversión llega primero; ventas, productividad y solvencia necesitan más horizonte. Las evaluaciones (y las expectativas políticas) deben asumir ese desfase antes de declarar el fracaso de un programa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CITE ===================== -->
+<section>
+  <div class="wrap narrow">
+    <h2 data-i18n="cite_h">Cómo citar este trabajo</h2>
+    <div class="cite-box">
+      <button class="btn copy-btn" data-copy="cite1" data-i18n="btn_copy">Copiar</button>
+      <span class="cite-text" id="cite1">Gil-Ocaña, E., García-Bernabeu, A., &amp; De Pedraza, P. (2026). Investment subsidies and SME performance under staggered treatment: Evidence from matched difference-in-differences. Research Square (preprint). https://doi.org/10.21203/rs.3.rs-9498631/v1</span>
+    </div>
+    <div class="btn-row" style="margin-top:16px">
+      <a class="btn primary" href="https://doi.org/10.21203/rs.3.rs-9498631/v1" target="_blank" rel="noopener" data-i18n="btn_doi">Preprint con DOI</a>
+      <a class="btn" href="papers/gil-ocana-2026-subvenciones-inversion-pymes.pdf" target="_blank" data-i18n="btn_pdf">Descargar PDF</a>
+      <a class="btn" href="kit-digital.html" data-i18n="btn_next">Siguiente estudio: Kit Digital →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div data-i18n-html="foot_left">© 2026 eSMART Research Center · Universitat Politècnica de València. Contenido bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>.</div>
+    <div><a href="index.html" data-i18n="foot_back">← Volver al inicio</a></div>
+  </div>
+</footer>
+
+<script src="assets/js/subvenciones-dict.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/subvenciones.js"></script>
+</body>
+</html>
